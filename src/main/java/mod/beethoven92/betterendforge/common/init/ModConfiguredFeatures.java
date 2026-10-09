@@ -363,6 +363,9 @@ public class ModConfiguredFeatures
 			decorated(Placement.SQUARE.configure(NoPlacementConfig.NO_PLACEMENT_CONFIG).count(8));
 	
 	// TERRAIN
+	public static final ConfiguredFeature<?, ?> CRYSTAL_MOUNTAIN =
+			new ConfiguredFeature<>(ModFeatures.CRYSTAL_MOUNTAIN,IFeatureConfig.NO_FEATURE_CONFIG);
+
 	public static final ConfiguredFeature<?, ?> ROUND_CAVE = 
 			new ConfiguredFeature<>(ModFeatures.ROUND_CAVE,IFeatureConfig.NO_FEATURE_CONFIG).
 			decorated(Placement.CHANCE.configure(new ChanceConfig(2)));

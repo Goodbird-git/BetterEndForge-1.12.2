@@ -175,6 +175,7 @@ public class ModFeatures
 		
 	// TERRAIN
 	public static final WorldGenerator ROUND_CAVE = new RoundCaveFeature();
+	public static final WorldGenerator CRYSTAL_MOUNTAIN = new CrystalMountainFeature();
 	public static final WorldGenerator END_LAKE = new EndLakeFeature();
 	public static final WorldGenerator END_LAKE_RARE = new EndLakeFeature();
 	public static final WorldGenerator DESERT_LAKE = new DesertLakeFeature();
