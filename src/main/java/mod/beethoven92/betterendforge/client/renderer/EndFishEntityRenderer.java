@@ -16,7 +16,7 @@ public class EndFishEntityRenderer extends RenderLiving<EndFishEntity> {
 
 	public EndFishEntityRenderer(RenderManager renderManager) {
 		super(renderManager, new EndFishEntityModel(), 0.5F);
-		this.addLayer(new EyesLayer<>(this, new EndFishEntityModel()));
+		this.addLayer(new EyesLayer<>(this, new EndFishEntityModel(), entity -> GLOW[entity.getVariant()]));
 	}
 
 	@Override
@@ -28,21 +28,6 @@ public class EndFishEntityRenderer extends RenderLiving<EndFishEntity> {
 	protected void preRenderCallback(EndFishEntity entity, float partialTickTime) {
 		float scale = entity.getScale();
 		GlStateManager.scale(scale, scale, scale);
-	}
-
-	@Override
-	protected void renderModel(EndFishEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor) {
-		super.renderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
-		this.bindTexture(GLOW[entity.getVariant()]);
-		GlStateManager.enableBlend();
-		GlStateManager.disableAlpha();
-		GlStateManager.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-		GlStateManager.depthMask(!entity.isInvisible());
-		GlStateManager.disableLighting();
-		GlStateManager.enableLighting();
-		GlStateManager.depthMask(true);
-		GlStateManager.disableBlend();
-		GlStateManager.enableAlpha();
 	}
 
 	static {
