@@ -102,11 +102,13 @@ public class EndLotusLeafBlock extends Block implements IShearable
 
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(HORIZONTAL_FACING).getHorizontalIndex() | state.getValue(SHAPE).ordinal() << 2;
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
-	}//TODO META
+		return this.getDefaultState()
+				.withProperty(HORIZONTAL_FACING, EnumFacing.byHorizontalIndex(meta & 3))
+				.withProperty(SHAPE, TripleShape.values()[(meta >> 2) % 3]);
+	}
 }

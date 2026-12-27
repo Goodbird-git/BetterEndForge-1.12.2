@@ -93,15 +93,51 @@ public class EndLotusStemBlock extends Block implements IShearable
 		return com.google.common.collect.Lists.newArrayList(new ItemStack(Item.getItemFromBlock(this)));
 	}
 
+	/**
+	 * 0-2: stem along y, x, z; 3: top; 4: roots; 8-11: stem with leaf; 12-15: top with leaf.
+	 * States that look like a plain vertical stem are saved as 0.
+	 */
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		EnumFacing facing = state.getValue(FACING);
+		TripleShape shape = state.getValue(SHAPE);
+		if (state.getValue(LEAF)) {
+			if (facing.getAxis() == Axis.Y || shape == TripleShape.BOTTOM) {
+				return 0;
+			}
+			return 8 | facing.getHorizontalIndex() | (shape == TripleShape.TOP ? 4 : 0);
+		}
+		switch (shape) {
+			case TOP:
+				return 3;
+			case BOTTOM:
+				return 4;
+			default:
+				return facing.getAxis() == Axis.Y ? 0 : facing.getAxis() == Axis.X ? 1 : 2;
+		}
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
-	}//TODO META
+		IBlockState state = this.getDefaultState();
+		if (meta >= 8) {
+			return state.withProperty(LEAF, true)
+					.withProperty(FACING, EnumFacing.byHorizontalIndex(meta & 3))
+					.withProperty(SHAPE, (meta & 4) != 0 ? TripleShape.TOP : TripleShape.MIDDLE);
+		}
+		switch (meta) {
+			case 1:
+				return state.withProperty(FACING, EnumFacing.EAST);
+			case 2:
+				return state.withProperty(FACING, EnumFacing.NORTH);
+			case 3:
+				return state.withProperty(SHAPE, TripleShape.TOP);
+			case 4:
+				return state.withProperty(SHAPE, TripleShape.BOTTOM);
+			default:
+				return state;
+		}
+	}
 
 	@SideOnly(Side.CLIENT)
 	public BlockRenderLayer getRenderLayer()

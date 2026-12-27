@@ -259,11 +259,11 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(AGE);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
-	}// TODO META
+		return this.getDefaultState().withProperty(AGE, meta & 3);
+	}
 }
