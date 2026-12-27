@@ -55,28 +55,16 @@ public class SulphurCrystalBlock extends AttachedBlock {
 	}
 
 
+	/** Saves the side the crystal is attached to. Only 4 bits are available, so half grown crystals (age 1) are saved as age 0. */
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(FACING).getOpposite().getIndex() | (state.getValue(AGE) == 2 ? 8 : 0);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
+		return this.getDefaultState().withProperty(FACING, EnumFacing.byIndex(meta & 7).getOpposite()).withProperty(AGE, (meta & 8) != 0 ? 2 : 0);
 	}
-//	@Override TODO META
-//	public IBlockState getStateFromMeta(int meta) {
-//		EnumFacing facing = EnumFacing.byIndex(meta & 7);
-//		int age = (meta >> 3) & 3;
-//		return this.getDefaultState().withProperty(FACING, facing).withProperty(AGE, age);
-//	}
-//
-//	@Override
-//	public int getMetaFromState(IBlockState state) {
-//		int meta = state.getValue(FACING).getIndex();
-//		meta |= state.getValue(AGE) << 3;
-//		return meta;
-//	}
 
 	@Override
 	protected BlockStateContainer createBlockState() {
