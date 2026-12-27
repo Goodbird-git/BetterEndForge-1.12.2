@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import mod.beethoven92.betterendforge.common.block.BlockProperties.HydraluxShape;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import net.minecraft.block.Block;
@@ -17,7 +18,7 @@ public class HydraluxBlock extends BlockBush {
 	public static final PropertyEnum<HydraluxShape> SHAPE = PropertyEnum.create("shape", HydraluxShape.class);
 
 	public HydraluxBlock() {
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(SHAPE, HydraluxShape.ROOTS));
 	}
 
@@ -37,9 +38,9 @@ public class HydraluxBlock extends BlockBush {
 	}
 
 	@Override
-	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
 		IBlockState down = worldIn.getBlockState(pos.down());
-		HydraluxShape shape = worldIn.getBlockState(pos).getValue(SHAPE);
+		HydraluxShape shape = state.getValue(SHAPE);
 		if (shape == HydraluxShape.FLOWER_BIG_TOP || shape == HydraluxShape.FLOWER_SMALL_TOP) {
 			return down.getBlock() == this;
 		} else if (shape == HydraluxShape.ROOTS) {

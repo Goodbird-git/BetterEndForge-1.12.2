@@ -47,13 +47,18 @@ public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShear
 		return isTerrain(down) && state.getMaterial() == Material.WATER;
 	}
 
+	@Override
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
+		return isTerrain(worldIn.getBlockState(pos.down()));
+	}
+
 	protected boolean isTerrain(IBlockState state) {
 		return ModTags.END_GROUND.contains(state.getBlock()) || state.getBlock() == ModBlocks.ENDSTONE_DUST;
 	}
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack){
-		if (!this.canPlaceBlockAt(worldIn, currentPos)) {
+		if (!this.canBlockStay(worldIn, currentPos, stateIn)) {
 			worldIn.destroyBlock(currentPos, true);
 			worldIn.setBlockState(currentPos, Blocks.WATER.getDefaultState());
 		}

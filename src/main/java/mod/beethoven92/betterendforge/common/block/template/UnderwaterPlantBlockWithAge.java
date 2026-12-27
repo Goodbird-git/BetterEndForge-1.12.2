@@ -17,7 +17,7 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 
 	public UnderwaterPlantBlockWithAge()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
 	}
 

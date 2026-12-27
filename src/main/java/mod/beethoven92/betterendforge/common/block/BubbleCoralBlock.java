@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlock;
@@ -26,7 +27,7 @@ public class BubbleCoralBlock extends UnderwaterPlantBlock
 
 	public BubbleCoralBlock()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setTickRandomly(true);
 	}
 

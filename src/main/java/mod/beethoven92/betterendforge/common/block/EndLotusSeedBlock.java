@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
@@ -41,7 +42,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 
 	public EndLotusSeedBlock()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
 	}
 
@@ -57,15 +58,20 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	}
 
 	@Override
+	public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
+	{
+		return worldIn.getBlockState(pos).getMaterial() == Material.WATER && canBlockStay(worldIn, pos, getDefaultState());
+	}
+
+	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state)
 	{
-		IBlockState down = worldIn.getBlockState(pos.down());
-		return isValidTerrain(down) && worldIn.getBlockState(pos).getMaterial() == Material.WATER;
+		return isValidTerrain(worldIn.getBlockState(pos.down()));
 	}
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack){
-		if (!this.canPlaceBlockAt(worldIn, currentPos)) {
+		if (!this.canBlockStay(worldIn, currentPos, stateIn)) {
 			worldIn.setBlockState(currentPos, Blocks.WATER.getDefaultState());
 		}
 	}

@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -21,19 +22,13 @@ import java.util.Random;
 public class CharniaBlock extends UnderwaterPlantBlock {
 
 	public CharniaBlock() {
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setTickRandomly(true);
 	}
 
 	@Override
-	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
-		return this.canSustainBush(worldIn.getBlockState(pos.down()))
-				&& worldIn.getBlockState(pos).getMaterial() == Material.WATER;
-	}
-
-	@Override
-	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
-		return this.canBlockStay((World) worldIn, pos, worldIn.getBlockState(pos));
+	protected boolean isTerrain(IBlockState state) {
+		return state.getMaterial().isSolid();
 	}
 
 	public int quantityDropped(Random random)

@@ -67,7 +67,7 @@ public class HydraluxSaplingBlock extends UnderwaterPlantBlockWithAge {
 	}
 
 	@Override
-	protected boolean canSustainBush(IBlockState state) {
+	protected boolean isTerrain(IBlockState state) {
 		return state.getBlock() == ModBlocks.SULPHURIC_ROCK.stone;
 	}
 
