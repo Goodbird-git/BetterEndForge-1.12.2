@@ -6,8 +6,8 @@ import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.block.EndLotusLeafBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -30,7 +30,7 @@ public class EndLotusLeafFeature extends ScatterFeature
 			for (int z = -1; z < 2; z ++) 
 			{
 				p.setZ(blockPos.getZ() + z);
-				if (world.isAirBlock(p) && world.getBlockState(p.down())==(Blocks.WATER))
+				if (world.isAirBlock(p) && world.getBlockState(p.down()).getMaterial() == Material.WATER)
 					count ++;
 			}
 		}
@@ -40,7 +40,7 @@ public class EndLotusLeafFeature extends ScatterFeature
 	@Override
 	public boolean canGenerate(World world, Random random, BlockPos center, BlockPos blockPos, float radius) 
 	{
-		return world.isAirBlock(blockPos) && world.getBlockState(blockPos.down())==(Blocks.WATER);
+		return world.isAirBlock(blockPos) && world.getBlockState(blockPos.down()).getMaterial() == Material.WATER;
 	}
 
 	@Override
