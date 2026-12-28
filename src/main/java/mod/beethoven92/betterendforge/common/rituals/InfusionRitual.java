@@ -135,7 +135,16 @@ public class InfusionRitual implements IInventory
 		{
 			IBlockState inputState = world.getBlockState(input.getPos());
 			ItemStack result = activeRecipe.output.copy();
-			result.setTagCompound(input.getStack().getTagCompound());
+			NBTTagCompound inputTag = input.getStack().getTagCompound();
+			if (inputTag != null)
+			{
+				NBTTagCompound tag = inputTag.copy();
+				if (result.hasTagCompound())
+				{
+					tag.merge(result.getTagCompound());
+				}
+				result.setTagCompound(tag);
+			}
 			this.input.removeStack(world, inputState);
 			this.input.setStack(result);
 			for (PedestalTileEntity catalyst : catalysts) 
