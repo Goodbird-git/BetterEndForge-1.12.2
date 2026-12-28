@@ -33,6 +33,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 import javax.annotation.Nullable;
 import java.util.Iterator;
@@ -52,6 +56,9 @@ public class EndStoneSmelterTileEntity extends TileEntityLockable implements ITi
 	private int smeltTime;
 	private int burnTime;
 	private int fuelTime;
+	private final IItemHandler handlerTop = new SidedInvWrapper(this, EnumFacing.UP);
+	private final IItemHandler handlerBottom = new SidedInvWrapper(this, EnumFacing.DOWN);
+	private final IItemHandler handlerSide = new SidedInvWrapper(this, EnumFacing.WEST);
 
 	public EndStoneSmelterTileEntity()
 	{
@@ -391,7 +398,30 @@ public class EndStoneSmelterTileEntity extends TileEntityLockable implements ITi
 
 	@Override
 	public boolean isItemValidForSlot(int index, ItemStack stack) {
-		return true;
+		if (index == 3)
+		{
+			return false;
+		}
+		if (index != 2)
+		{
+			return true;
+		}
+		return isFuel(stack) || stack.getItem() == Items.BUCKET && this.items.get(2).getItem() != Items.BUCKET;
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
+	public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing)
+	{
+		if (facing != null && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+		{
+			if (facing == EnumFacing.DOWN)
+			{
+				return (T) this.handlerBottom;
+			}
+			return (T) (facing == EnumFacing.UP ? this.handlerTop : this.handlerSide);
+		}
+		return super.getCapability(capability, facing);
 	}
 
 	public int getField(int id)

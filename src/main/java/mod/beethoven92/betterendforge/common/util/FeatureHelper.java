@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.util;
 
+import net.minecraftforge.fml.common.Loader;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
@@ -7,6 +8,11 @@ import net.minecraft.world.World;
 
 public class FeatureHelper
 {
+	/** Without Fluidlogged API, plants and other non-full blocks placed in water leave an air pocket in it. */
+	public static boolean canGenerateInWater() {
+		return Loader.isModLoaded("fluidlogged_api");
+	}
+
 	protected static final IBlockState AIR = Blocks.AIR.getDefaultState();
 	protected static final IBlockState WATER = Blocks.WATER.getDefaultState();
 

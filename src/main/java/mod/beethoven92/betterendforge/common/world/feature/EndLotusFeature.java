@@ -4,6 +4,8 @@ import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.EndLotusSeedBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
+import mod.beethoven92.betterendforge.common.util.FeatureHelper;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
@@ -18,6 +20,12 @@ public class EndLotusFeature extends ScatterFeature
 		super(radius);
 	}
 	
+	@Override
+	public boolean generate(World world, Random rand, BlockPos pos)
+	{
+		return FeatureHelper.canGenerateInWater() && super.generate(world, rand, pos);
+	}
+
 	@Override
 	protected BlockPos getCenterGround(World world, BlockPos pos) 
 	{
@@ -58,6 +66,7 @@ public class EndLotusFeature extends ScatterFeature
 		while (pos.getY() < 128 && !(state.getBlock()==Blocks.WATER || state.getBlock()==Blocks.FLOWING_WATER))
 		{
 			pos.setY(pos.getY() + 1);
+			state = world.getBlockState(pos);
 		}
 		return pos;
 	}
@@ -65,7 +74,7 @@ public class EndLotusFeature extends ScatterFeature
 	@Override
 	public boolean canGenerate(World world, Random random, BlockPos center, BlockPos blockPos, float radius) 
 	{
-		return world.getBlockState(blockPos)==(Blocks.WATER);
+		return world.getBlockState(blockPos).getMaterial() == Material.WATER;
 	}
 
 	@Override

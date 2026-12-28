@@ -17,7 +17,7 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 
 	public UnderwaterPlantBlockWithAge()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
 	}
 
@@ -25,6 +25,12 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 
 	@Override
 	public void updateTick(World worldIn, BlockPos pos, IBlockState state, Random rand)
+	{
+		grow(worldIn, rand, pos, state);
+	}
+
+	@Override
+	public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
 	{
 		if (rand.nextInt(4) == 0)
 		{
@@ -37,15 +43,6 @@ public abstract class UnderwaterPlantBlockWithAge extends UnderwaterPlantBlock
 			{
 				doGrow(worldIn, rand, pos);
 			}
-		}
-	}
-
-	@Override
-	public void randomDisplayTick(IBlockState state, World worldIn, BlockPos pos, Random random)
-	{
-		if (canGrow(worldIn, pos, state, false))
-		{
-			updateTick(worldIn, pos, state, random);
 		}
 	}
 

@@ -1,5 +1,7 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
@@ -8,7 +10,6 @@ import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -33,15 +34,17 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fluids.Fluid;
 
 import javax.annotation.Nullable;
+import net.minecraftforge.fml.common.Optional;
 
-public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable, IFluidloggable
 {
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(0.25D, 0.0D, 0.25D, 0.75D, 0.875D, 0.75D);
 
 	public EndLotusSeedBlock()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
 	}
 
@@ -57,15 +60,20 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 	}
 
 	@Override
+	public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
+	{
+		return worldIn.getBlockState(pos).getMaterial() == Material.WATER && canBlockStay(worldIn, pos, getDefaultState());
+	}
+
+	@Override
 	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state)
 	{
-		IBlockState down = worldIn.getBlockState(pos.down());
-		return isValidTerrain(down) && worldIn.getBlockState(pos).getMaterial() == Material.WATER;
+		return isValidTerrain(worldIn.getBlockState(pos.down()));
 	}
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack){
-		if (!this.canPlaceBlockAt(worldIn, currentPos)) {
+		if (!this.canBlockStay(worldIn, currentPos, stateIn)) {
 			worldIn.setBlockState(currentPos, Blocks.WATER.getDefaultState());
 		}
 	}
@@ -125,7 +133,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 		if (searchForAirAbove(worldIn, pos))
 		{
 			IBlockState startLeaf = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.LEAF, true);
-			IBlockState roots = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.SHAPE, TripleShape.BOTTOM).withProperty(BlockLiquid.LEVEL, 0);
+			IBlockState roots = ModBlocks.END_LOTUS_STEM.getDefaultState().withProperty(EndLotusStemBlock.SHAPE, TripleShape.BOTTOM);
 			IBlockState stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
 			IBlockState flower = ModBlocks.END_LOTUS_FLOWER.getDefaultState();
 
@@ -134,7 +142,7 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			bpos.move(EnumFacing.UP);
 			while (worldIn.getBlockState(bpos).getMaterial() == Material.WATER)
 			{
-				worldIn.setBlockState(bpos, stem.withProperty(BlockLiquid.LEVEL, 0), 3);
+				worldIn.setBlockState(bpos, stem, 3);
 				bpos.move(EnumFacing.UP);
 			}
 
@@ -179,10 +187,6 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 			if (stem.getBlock()!=(ModBlocks.END_LOTUS_STEM))
 			{
 				stem = ModBlocks.END_LOTUS_STEM.getDefaultState();
-				if (!worldIn.getBlockState(bpos.north()).getMaterial().isReplaceable())
-				{
-					stem = stem.withProperty(BlockLiquid.LEVEL, 0);
-				}
 			}
 
 			if (worldIn.getBlockState(bpos.offset(dir)).getBlock()==(ModBlocks.END_LOTUS_LEAF))
@@ -201,11 +205,12 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 		int count = 0;
 		for (int x = -1; x < 2; x++)
 		{
-			p.setPos(pos.getX() + x, p.getY(), p.getZ());
+			p.setPos(pos.getX() + x, p.getY(), pos.getZ());
 			for (int z = -1; z < 2; z++)
 			{
 				p.setPos(p.getX(), p.getY(), pos.getZ() + z);
-				if (world.isAirBlock(p) && !world.getBlockState(p.down()).getMaterial().isReplaceable())
+				IBlockState down = world.getBlockState(p.down());
+				if (world.isAirBlock(p) && (down.getMaterial() == Material.WATER || down.getBlock() == ModBlocks.END_LOTUS_STEM))
 					count++;
 			}
 		}
@@ -257,11 +262,11 @@ public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantabl
 
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(AGE);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
-	}// TODO META
+		return this.getDefaultState().withProperty(AGE, meta & 3);
+	}
 }

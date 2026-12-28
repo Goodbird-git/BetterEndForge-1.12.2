@@ -141,11 +141,15 @@ public class EndStoneSmelter extends Block
 
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(FACING).getIndex() | (state.getValue(LIT) ? 8 : 0);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
-	}//TODO META
+		EnumFacing facing = EnumFacing.byIndex(meta & 7);
+		if (facing.getAxis() == EnumFacing.Axis.Y) {
+			facing = EnumFacing.NORTH;
+		}
+		return this.getDefaultState().withProperty(FACING, facing).withProperty(LIT, (meta & 8) != 0);
+	}
 }

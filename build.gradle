@@ -68,6 +68,7 @@ dependencies {
     implementation fg.deobf("curse.maven:mtlib-${mtlib_version}")
     implementation "maven.modrinth:nether-api:${netherapi_version}"
     compileOnly fg.deobf('curse.maven:groovyscript-687577:5789690')
+    compileOnly fg.deobf('curse.maven:fluidlogged-api-485654:8445863')
 
 
     implementation fg.deobf("slimeknights.mantle:Mantle:1.12-${mantle_version}")

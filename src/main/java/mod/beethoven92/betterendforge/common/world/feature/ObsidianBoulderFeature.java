@@ -23,7 +23,7 @@ public class ObsidianBoulderFeature extends WorldGenerator {
 	public boolean generate(World world,  Random random,
 							BlockPos pos) {
 		pos = world.getHeight(new BlockPos(pos.getX() + random.nextInt(16), pos.getY(), pos.getZ() + random.nextInt(16)));
-		if (!ModTags.END_GROUND.contains(world.getBlockState(pos.down()))) {
+		if (!ModTags.END_GROUND.contains(world.getBlockState(pos.down()).getBlock())) {
 			return false;
 		}
 		
@@ -37,7 +37,7 @@ public class ObsidianBoulderFeature extends WorldGenerator {
 	}
 	
 	private void makeBoulder(World world, BlockPos pos, Random random) {
-		if (!ModTags.END_GROUND.contains(world.getBlockState(pos.down()))) {
+		if (!ModTags.END_GROUND.contains(world.getBlockState(pos.down()).getBlock())) {
 			return;
 		}
 		

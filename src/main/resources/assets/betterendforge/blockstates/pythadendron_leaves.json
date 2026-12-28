@@ -18,7 +18,7 @@
         "model": "betterendforge:block/pythadendron_leaves"
       }
     ],
-    "check_decay=false,decayable=true": [
+    "check_decay=false,decayable=false": [
       {
         "model": "betterendforge:block/pythadendron_leaves"
       }

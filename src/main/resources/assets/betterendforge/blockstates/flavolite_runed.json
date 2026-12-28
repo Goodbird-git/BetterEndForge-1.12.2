@@ -221,7 +221,7 @@
         "y": 270
       }
     ],
-    "activate=true": [
+    "activated=true": [
       {
         "model": "betterendforge:block/flavolite_runed_active_1",
         "uvlock": true

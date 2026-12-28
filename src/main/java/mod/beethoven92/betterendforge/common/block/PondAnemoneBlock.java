@@ -1,5 +1,7 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.block.template.PlantBlock;
@@ -12,12 +14,14 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.Optional;
 
-public class PondAnemoneBlock extends PlantBlock {
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class PondAnemoneBlock extends PlantBlock implements IFluidloggable {
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(2.0 / 16.0, 0.0, 2.0 / 16.0, 14.0 / 16.0, 14.0 / 16.0, 14.0 / 16.0);
 
 	public PondAnemoneBlock() {
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setHardness(0.0F);
 		this.setResistance(0.0F);
 		this.setLightLevel(0.8125F); // Equivalent to light level 13

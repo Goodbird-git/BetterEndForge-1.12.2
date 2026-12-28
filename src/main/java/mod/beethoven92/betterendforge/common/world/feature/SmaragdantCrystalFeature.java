@@ -29,7 +29,7 @@ public class SmaragdantCrystalFeature extends WorldGenerator
 		IBlockState shard = ModBlocks.SMARAGDANT_CRYSTAL_SHARD.getDefaultState();
 		for (int i = 0; i < count; i++) 
 		{
-			mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 5, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5));
+			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 5, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5)));
 			int dist = ModMathHelper.floor(1.5F - ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ())) + rand.nextInt(3);
 			if (dist > 0) 
 			{
@@ -46,8 +46,7 @@ public class SmaragdantCrystalFeature extends WorldGenerator
 						BlockHelper.setWithoutUpdate(world, mut, crystal);
 						mut.setY(mut.getY() + 1);
 					}
-//					boolean waterlogged = !world.getFluidState(mut).isEmpty(); TODO CHECK
-//					BlockHelper.setWithoutUpdate(world, mut, shard.withProperty(BlockStateProperties.WATERLOGGED, waterlogged));
+					BlockHelper.setWithoutUpdate(world, mut, shard);
 				}
 			}
 		}

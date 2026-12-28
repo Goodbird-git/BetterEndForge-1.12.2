@@ -1,11 +1,13 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
+import net.minecraft.block.state.BlockFaceShape;
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -22,10 +24,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.Optional;
 
-public class VentBubbleColumnBlock extends Block {
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class VentBubbleColumnBlock extends Block implements IFluidloggable {
 	public VentBubbleColumnBlock() {
-		super(Material.AIR);
+		super(UnderwaterPlantMaterial.INSTANCE);
 		this.setTickRandomly(true);
 	}
 
@@ -54,6 +58,18 @@ public class VentBubbleColumnBlock extends Block {
 			}
 			worldIn.setBlockState(pos, this.getDefaultState());
 		}
+	}
+
+	@Override
+	public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
+		if (!this.canPlaceBlockAt(worldIn, pos)) {
+			worldIn.setBlockState(pos, Blocks.WATER.getDefaultState());
+		}
+	}
+
+	@Override
+	public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
+		return BlockFaceShape.UNDEFINED;
 	}
 
 	@Override

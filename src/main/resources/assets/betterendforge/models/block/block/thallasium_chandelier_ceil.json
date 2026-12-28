@@ -3,7 +3,7 @@
 	"textures": {
 		"particle": "betterendforge:block/thallasium_chandelier_ceil",
 		"texture": "betterendforge:block/thallasium_chandelier_ceil",
-		"rod": "betterendforge:block/thallasium_chandelier"
+		"rod": "betterendforge:block/thallasium_chandelier_floor"
 	},
 	"elements": [ 	 
 		{

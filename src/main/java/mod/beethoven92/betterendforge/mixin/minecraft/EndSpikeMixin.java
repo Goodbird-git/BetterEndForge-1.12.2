@@ -1,10 +1,10 @@
 package mod.beethoven92.betterendforge.mixin.minecraft;
 
-import mod.beethoven92.betterendforge.BetterEnd;
-import mod.beethoven92.betterendforge.common.util.WorldDataAPI;
+import mod.beethoven92.betterendforge.common.util.EndPillarData;
 import mod.beethoven92.betterendforge.common.world.generator.GeneratorOptions;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenSpikes;
+import net.minecraftforge.common.DimensionManager;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,23 +23,10 @@ public abstract class EndSpikeMixin {
     private void be_getSpikeHeight(CallbackInfoReturnable<Integer> info) {
 
         if (!GeneratorOptions.isDirectSpikeHeight()) {
-            int x = getCenterX();
-            int z = getCenterZ();
-            String pillarID = String.format("%d_%d", x, z);
-            NBTTagCompound pillar = WorldDataAPI.getCompoundTag(BetterEnd.MOD_ID, "pillars");
-            int minY = pillar.hasKey(pillarID) ? pillar.getInteger(pillarID) : 65;
+            World end = DimensionManager.getWorld(1);
+            int minY = end == null ? 65 : EndPillarData.getGroundHeight(end, (WorldGenSpikes.EndSpike) (Object) this);
             int maxY = minY + height - 54;
             info.setReturnValue(maxY);
         }
-    }
-
-    @Shadow
-    public int getCenterX() {
-        return 0;
-    }
-
-    @Shadow
-    public int getCenterZ() {
-        return 0;
     }
 }

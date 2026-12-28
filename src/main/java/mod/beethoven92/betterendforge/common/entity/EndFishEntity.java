@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.entity;
 
+import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -12,15 +13,18 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.LootTableList;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class EndFishEntity extends EntityAnimal implements EntityFlying {
+	private static final ResourceLocation LOOT_TABLE = LootTableList.register(new ResourceLocation(BetterEnd.MOD_ID, "entities/end_fish"));
 	public static final int VARIANTS_NORMAL = 5;
 	public static final int VARIANTS_SULPHUR = 3;
 	public static final int VARIANTS = VARIANTS_NORMAL + VARIANTS_SULPHUR;
@@ -45,6 +49,12 @@ public class EndFishEntity extends EntityAnimal implements EntityFlying {
 		super.entityInit();
 		this.dataManager.register(VARIANT, (byte) this.rand.nextInt(VARIANTS));
 		this.dataManager.register(SCALE, (byte) this.rand.nextInt(16));
+	}
+
+	@Nullable
+	@Override
+	protected ResourceLocation getLootTable() {
+		return LOOT_TABLE;
 	}
 
 	@Override

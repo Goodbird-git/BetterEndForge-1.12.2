@@ -347,7 +347,7 @@ public class ModRecipes
 	    //ShapelessRecipeBuilder.shapelessRecipe(material.button).addIngredient(material.planks).setGroup("end_planks_buttons").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.pressurePlate).key('#', material.planks).patternLine("##").setGroup("end_planks_plates").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.trapdoor, 2).key('#', material.planks).patternLine("###").patternLine("###").setGroup("end_trapdoors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
-	    ShapedRecipeBuilder.shapedRecipe(material.door, 3).key('#', material.planks).patternLine("##").patternLine("##").patternLine("##").setGroup("end_doors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
+	    ShapedRecipeBuilder.shapedRecipe(ForgeRegistries.ITEMS.getValue(material.door.getRegistryName()), 3).key('#', material.planks).patternLine("##").patternLine("##").patternLine("##").setGroup("end_doors").addCriterion("has_planks", hasItem(material.planks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bark, 3).key('#', material.log).patternLine("##").patternLine("##").addCriterion("has_log", hasItem(material.log)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bark_stripped, 3).key('#', material.log_stripped).patternLine("##").patternLine("##").addCriterion("has_log_stripped", hasItem(material.log_stripped)).build(consumer);
 
@@ -374,11 +374,9 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(material.brick_slab, 6).key('#', material.bricks).patternLine("###").setGroup("end_stone_slabs").addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.wall, 6).key('#', material.stone).patternLine("###").patternLine("###").setGroup("end_wall").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.brick_wall, 6).key('#', material.bricks).patternLine("###").patternLine("###").setGroup("end_wall").addCriterion("has_" + material.bricks.getRegistryName().getPath(), hasItem(material.bricks)).build(consumer);
-	    ShapelessRecipeBuilder.shapelessRecipe(material.button).addIngredient(material.stone).setGroup("end_stone_buttons").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.pressure_plate).key('#', material.stone).patternLine("##").setGroup("end_stone_plates").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
 	    registerLantern(material.lantern, material.slab, material.name);
 	    registerPedestal(material.pedestal, material.slab, material.pillar, material.name);
-	    ShapedRecipeBuilder.shapedRecipe(material.furnace).key('#', material.stone).patternLine("###").patternLine("# #").patternLine("###").setGroup("end_stone_furnaces").addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer);
 
 //		// Stonecutting
 //		SingleItemRecipeBuilder.stonecuttingRecipe(Ingredient.fromItems(material.stone), material.bricks).addCriterion("has_" + material.stone.getRegistryName().getPath(), hasItem(material.stone)).build(consumer, rl(material.name + "_bricks_from_" + material.name + "_stonecutting"));
@@ -413,7 +411,6 @@ public class ModRecipes
 	    ShapedRecipeBuilder.shapedRecipe(material.pressure_plate).key('#', material.ingot).patternLine("##").setGroup("end_metal_plates").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bars, 16).key('#', material.ingot).patternLine("###").patternLine("###").setGroup("end_metal_bars").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.chain).key('N', material.nugget).key('#', material.ingot).patternLine("N").patternLine("#").patternLine("N").setGroup("end_metal_chain").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
-	    ShapedRecipeBuilder.shapedRecipe(material.anvil).key('#', material.block).key('I', material.ingot).patternLine("###").patternLine(" I ").patternLine("III").setGroup("end_metal_anvil").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.chandelier).key('I', ModItems.LUMECORN_ROD).key('#', material.ingot).patternLine("I#I").patternLine(" # ").setGroup("end_metal_chandelier").addCriterion("has_" + material.name + "_ingot", hasItem(material.ingot)).build(consumer);
 	    ShapedRecipeBuilder.shapedRecipe(material.bulb_lantern).key('C', Blocks.IRON_BARS).key('I', material.ingot).key('#', ModItems.GLOWING_BULB).patternLine("C").patternLine("I").patternLine("#").addCriterion("has_glowing_bulb", hasItem(ModItems.GLOWING_BULB)).build(consumer);
 	    makeColoredMaterialRecipes(material.bulb_lantern_colored);

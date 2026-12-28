@@ -14,6 +14,7 @@ import mod.beethoven92.betterendforge.common.util.BlockHelper;
 import mod.beethoven92.betterendforge.common.util.FeatureHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.world.generator.OpenSimplexNoise;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
@@ -212,7 +213,7 @@ public class SulphuricLakeFeature extends WorldGenerator
 	{
 		IBlockState state = getBrimstone(world, pos);
 		BlockHelper.setWithoutUpdate(world, pos, state);
-		if (state.getValue(BrimstoneBlock.ACTIVATED))
+		if (FeatureHelper.canGenerateInWater() && state.getValue(BrimstoneBlock.ACTIVATED))
 		{
 			makeShards(world, pos, random);
 		}
@@ -222,7 +223,7 @@ public class SulphuricLakeFeature extends WorldGenerator
 	{
 		for (EnumFacing dir: BlockHelper.DIRECTIONS)
 		{
-			if (world.getBlockState(pos.offset(dir)).getBlock()==(Blocks.WATER)) {
+			if (world.getBlockState(pos.offset(dir)).getMaterial() == Material.WATER) {
 				return ModBlocks.BRIMSTONE.getDefaultState().withProperty(BrimstoneBlock.ACTIVATED, true);
 			}
 		}
@@ -234,7 +235,7 @@ public class SulphuricLakeFeature extends WorldGenerator
 		for (EnumFacing dir: BlockHelper.DIRECTIONS)
 		{
 			BlockPos side;
-			if (random.nextInt(16) == 0 && world.getBlockState((side = pos.offset(dir))).getBlock()==(Blocks.WATER))
+			if (random.nextInt(16) == 0 && world.getBlockState((side = pos.offset(dir))).getMaterial() == Material.WATER)
 			{
 				IBlockState state = ModBlocks.SULPHUR_CRYSTAL.getDefaultState()
 						//.withProperty(SulphurCrystalBlock.WATERLOGGED, true) TODO CHECK

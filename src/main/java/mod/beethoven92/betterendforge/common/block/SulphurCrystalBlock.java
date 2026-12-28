@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import java.util.EnumMap;
 import java.util.Random;
 
@@ -11,8 +12,10 @@ import mod.beethoven92.betterendforge.common.init.ModItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
+import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
@@ -23,8 +26,10 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.common.Optional;
 
-public class SulphurCrystalBlock extends AttachedBlock {
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class SulphurCrystalBlock extends AttachedBlock implements IFluidloggable {
 	private static final EnumMap<EnumFacing, AxisAlignedBB> BOUNDING_SHAPES = Maps.newEnumMap(EnumFacing.class);
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 2);
 
@@ -55,28 +60,16 @@ public class SulphurCrystalBlock extends AttachedBlock {
 	}
 
 
+	/** Saves the side the crystal is attached to. Only 4 bits are available, so half grown crystals (age 1) are saved as age 0. */
 	@Override
 	public int getMetaFromState(IBlockState state) {
-		return 0;
+		return state.getValue(FACING).getOpposite().getIndex() | (state.getValue(AGE) == 2 ? 8 : 0);
 	}
 
 	@Override
 	public IBlockState getStateFromMeta(int meta) {
-		return getDefaultState();
+		return this.getDefaultState().withProperty(FACING, EnumFacing.byIndex(meta & 7).getOpposite()).withProperty(AGE, (meta & 8) != 0 ? 2 : 0);
 	}
-//	@Override TODO META
-//	public IBlockState getStateFromMeta(int meta) {
-//		EnumFacing facing = EnumFacing.byIndex(meta & 7);
-//		int age = (meta >> 3) & 3;
-//		return this.getDefaultState().withProperty(FACING, facing).withProperty(AGE, age);
-//	}
-//
-//	@Override
-//	public int getMetaFromState(IBlockState state) {
-//		int meta = state.getValue(FACING).getIndex();
-//		meta |= state.getValue(AGE) << 3;
-//		return meta;
-//	}
 
 	@Override
 	protected BlockStateContainer createBlockState() {
@@ -85,12 +78,15 @@ public class SulphurCrystalBlock extends AttachedBlock {
 
 	public int quantityDropped(IBlockState state, int fortune, Random random)
 	{
-		if(state.getValue(SulphurCrystalBlock.AGE)==3) { //TODO CHECK
-			return 1 + random.nextInt(3);
-		}else {
-			return 0;
-		}
+		return state.getValue(AGE) == 2 ? 1 + random.nextInt(3) : 1;
 	}
+
+	@Override
+	public boolean canSilkHarvest(World world, BlockPos pos, IBlockState state, EntityPlayer player)
+	{
+		return true;
+	}
+
 	protected ItemStack getSilkTouchDrop(IBlockState state)
 	{
 		return new ItemStack(this, 1, 0);
@@ -98,7 +94,7 @@ public class SulphurCrystalBlock extends AttachedBlock {
 
 	public Item getItemDropped(IBlockState state, Random rand, int fortune)
 	{
-		return ModItems.CRYSTALLINE_SULPHUR;
+		return state.getValue(AGE) == 2 ? ModItems.CRYSTALLINE_SULPHUR : Item.getItemFromBlock(this);
 	}
 
 	@SideOnly(Side.CLIENT)
@@ -115,5 +111,10 @@ public class SulphurCrystalBlock extends AttachedBlock {
 	@Override
 	public boolean isFullCube(IBlockState state) {
 		return false;
+	}
+
+	@Override
+	public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
+		return BlockFaceShape.UNDEFINED;
 	}
 }

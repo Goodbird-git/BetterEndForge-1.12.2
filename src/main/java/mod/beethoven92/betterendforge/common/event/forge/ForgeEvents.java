@@ -19,6 +19,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.living.LivingDestroyBlockEvent;
 import net.minecraftforge.event.entity.living.PotionEvent.PotionApplicableEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
@@ -47,6 +48,13 @@ public class ForgeEvents {
 	@SubscribeEvent
 	public static void respawnEvent(PlayerEvent.PlayerRespawnEvent event) {
 		EndData.playerRespawn((EntityPlayerMP) event.player);
+	}
+
+	@SubscribeEvent
+	public static void registerAttributes(EntityEvent.EntityConstructing event) {
+		if (event.getEntity() instanceof EntityLivingBase) {
+			((EntityLivingBase) event.getEntity()).getAttributeMap().registerAttribute(ModAttributes.BLINDNESS_RESISTANCE);
+		}
 	}
 
 	@SubscribeEvent

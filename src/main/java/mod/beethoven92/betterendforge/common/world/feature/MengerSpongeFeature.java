@@ -36,6 +36,12 @@ public class MengerSpongeFeature extends UnderwaterPlantScatter
 	}
 
 	@Override
+	protected boolean canGenerateInWater()
+	{
+		return true;
+	}
+
+	@Override
 	public void generateInner(World world, Random random, BlockPos blockPos)
 	{
 		BlockHelper.setWithoutUpdate(world, blockPos, ModBlocks.MENGER_SPONGE_WET);

@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import mod.beethoven92.betterendforge.common.block.BlockProperties.TripleShape;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantBlock;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
@@ -32,7 +33,7 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 	
 	public EndLilyBlock()
 	{
-		super(Material.PLANTS);
+		super(UnderwaterPlantMaterial.INSTANCE);
 	}
 
 	@Override
@@ -48,8 +49,7 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 	}
 
 	@Override
-	public boolean canPlaceBlockAt(World worldIn, BlockPos pos) {
-		IBlockState state = worldIn.getBlockState(pos);
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
 		if (state.getValue(SHAPE) == TripleShape.TOP)
 		{
 			return worldIn.getBlockState(pos.down()).getBlock() == this;
@@ -68,7 +68,7 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack) {
-		if (!canPlaceBlockAt(worldIn, currentPos))
+		if (!canBlockStay(worldIn, currentPos, stateIn))
 		{
 			worldIn.setBlockState(currentPos, stateIn.getValue(SHAPE) == TripleShape.TOP ? Blocks.AIR.getDefaultState() : Blocks.WATER.getDefaultState());
 		}
@@ -81,6 +81,16 @@ public class EndLilyBlock extends UnderwaterPlantBlock
 	@Override
 	protected BlockStateContainer createBlockState() {
 		return new BlockStateContainer(this, SHAPE);
+	}
+
+	@Override
+	public int getMetaFromState(IBlockState state) {
+		return state.getValue(SHAPE).ordinal();
+	}
+
+	@Override
+	public IBlockState getStateFromMeta(int meta) {
+		return this.getDefaultState().withProperty(SHAPE, TripleShape.values()[meta % 3]);
 	}
 
 //	@Override

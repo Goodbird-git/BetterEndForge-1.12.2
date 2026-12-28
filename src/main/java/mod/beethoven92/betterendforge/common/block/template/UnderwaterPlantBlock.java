@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block.template;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
@@ -23,7 +24,7 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fml.common.Optional;
 
 @Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
-public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShearable {
+public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShearable, IFluidloggable {
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(4D/16D, 0D/16D, 4D/16D, 12D/16D, 14D/16D, 12D/16D);
 
 	public UnderwaterPlantBlock(Material material) {
@@ -47,13 +48,18 @@ public class UnderwaterPlantBlock extends BlockBush implements IGrowable, IShear
 		return isTerrain(down) && state.getMaterial() == Material.WATER;
 	}
 
+	@Override
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
+		return isTerrain(worldIn.getBlockState(pos.down()));
+	}
+
 	protected boolean isTerrain(IBlockState state) {
 		return ModTags.END_GROUND.contains(state.getBlock()) || state.getBlock() == ModBlocks.ENDSTONE_DUST;
 	}
 
 	@Override
 	public void onBlockPlacedBy(World worldIn, BlockPos currentPos, IBlockState stateIn, EntityLivingBase placer, ItemStack stack){
-		if (!this.canPlaceBlockAt(worldIn, currentPos)) {
+		if (!this.canBlockStay(worldIn, currentPos, stateIn)) {
 			worldIn.destroyBlock(currentPos, true);
 			worldIn.setBlockState(currentPos, Blocks.WATER.getDefaultState());
 		}

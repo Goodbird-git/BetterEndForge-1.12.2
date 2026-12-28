@@ -6,6 +6,7 @@ import git.jbredwards.nether_api.api.biome.IAmbienceBiome;
 import git.jbredwards.nether_api.api.biome.IEndBiome;
 import git.jbredwards.nether_api.api.world.INetherAPIChunkGenerator;
 import git.jbredwards.nether_api.mod.common.world.gen.ChunkGeneratorTheEnd;
+import mod.beethoven92.betterendforge.common.init.ModConfiguredSurfaceBuilders;
 import mod.beethoven92.betterendforge.common.particles.FireflyParticle;
 import mod.beethoven92.betterendforge.common.particles.SulphurParticle;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
@@ -74,7 +75,7 @@ public class ExtendedBiome extends BiomeEnd implements IEndBiome, IAmbienceBiome
     }
 
     public ConfiguredSurfaceBuilder<?> getSurface() {
-        return surface;
+        return surface != null ? surface : ModConfiguredSurfaceBuilders.END_SURFACE;
     }
 
     public void setSurface(ConfiguredSurfaceBuilder<?> surface) {

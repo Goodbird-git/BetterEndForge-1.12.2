@@ -2,7 +2,6 @@ package mod.beethoven92.betterendforge.common.integration.jei;
 
 import mezz.jei.api.*;
 import mezz.jei.api.recipe.VanillaRecipeCategoryUid;
-import mod.beethoven92.betterendforge.common.block.material.StoneMaterial;
 import mod.beethoven92.betterendforge.common.block.material.WoodenMaterial;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.integration.jei.alloying.AlloyingRecipeCategory;
@@ -44,11 +43,6 @@ public class BetterEndJeiPlugin implements IModPlugin {
 
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.END_STONE_FURNACE), VanillaRecipeCategoryUid.SMELTING);
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.END_STONE_FURNACE), VanillaRecipeCategoryUid.FUEL);
-
-        for (StoneMaterial material : ModBlocks.getStoneMaterials()) {
-            registry.addRecipeCatalyst(new ItemStack(material.furnace), VanillaRecipeCategoryUid.FUEL);
-            registry.addRecipeCatalyst(new ItemStack(material.furnace), VanillaRecipeCategoryUid.SMELTING);
-        }
 
         for (WoodenMaterial material : ModBlocks.getWoodenMaterials()) {
             registry.addRecipeCatalyst(new ItemStack(material.craftingTable), VanillaRecipeCategoryUid.CRAFTING);

@@ -2,15 +2,14 @@ package mod.beethoven92.betterendforge.mixin.minecraft;
 
 import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.EndPillarData;
 import mod.beethoven92.betterendforge.common.util.StructureHelper;
-import mod.beethoven92.betterendforge.common.util.WorldDataAPI;
 import mod.beethoven92.betterendforge.common.world.feature.Mutable;
 import mod.beethoven92.betterendforge.common.world.generator.GeneratorOptions;
 import net.minecraft.block.BlockPane;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityEnderCrystal;
 import net.minecraft.init.Blocks;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3i;
@@ -56,13 +55,7 @@ public abstract class EndSpikeFeatureMixin {
         int minY;
 
         if ((long) x * (long) x + (long) z * (long) z < 10000) {
-            String pillarID = String.format("%d_%d", x, z);
-            NBTTagCompound pillar = WorldDataAPI.getCompoundTag(BetterEnd.MOD_ID, "pillars");
-            boolean haveValue = pillar.hasKey(pillarID);
-            minY = haveValue ? pillar.getInteger(pillarID) : world.getChunk(x >> 4, z >> 4).getHeightValue(x & 15, z & 15);
-            if (!haveValue) {
-                pillar.setInteger(pillarID, minY);
-            }
+            minY = EndPillarData.getGroundHeight(world, spike);
         } else {
             minY = world.getChunk(x >> 4, z >> 4).getHeightValue(x & 15, z & 15);
         }
