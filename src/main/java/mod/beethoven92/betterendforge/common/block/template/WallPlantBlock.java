@@ -41,7 +41,12 @@ public class WallPlantBlock extends PlantBlock
 
 	public WallPlantBlock()
 	{
-		super(Material.PLANTS);
+		this(Material.PLANTS);
+	}
+
+	public WallPlantBlock(Material material)
+	{
+		super(material);
 		setSoundType(SoundType.PLANT);
 		this.setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
 	}
