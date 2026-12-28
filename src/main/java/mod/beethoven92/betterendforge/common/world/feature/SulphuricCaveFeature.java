@@ -135,16 +135,16 @@ public class SulphuricCaveFeature extends WorldGenerator
 			int count = ModMathHelper.randRange(5, 20, rand);
 			for (int i = 0; i < count; i++) 
 			{
-				mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 0, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5));
+				mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 0, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5)));
 				int dist = ModMathHelper.floor(3 - ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ())) + rand.nextInt(2);
 				if (dist > 0)
 				{
 					state = world.getBlockState(mut);
-//					while (!state.getFluidState().isEmpty() || state.getMaterial().equals(Material.OCEAN_PLANT))  TODO CHECK
-//					{
-//						mut.setY(mut.getY() - 1);
-//						state = world.getBlockState(mut);
-//					}
+					while (state.getMaterial() == Material.WATER)
+					{
+						mut.setY(mut.getY() - 1);
+						state = world.getBlockState(mut);
+					}
 					if (ModTags.GEN_TERRAIN.contains(state.getBlock()) && world.getBlockState(mut.up()).getBlock()!=(ModBlocks.HYDROTHERMAL_VENT))
 					{
 						for (int j = 0; j <= dist; j++) 
@@ -154,7 +154,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 							for (EnumFacing dir: HORIZONTAL)
 							{
 								BlockPos p = mut.offset(dir);
-								if (rand.nextBoolean() && world.getBlockState(p).getBlock()==(Blocks.WATER))
+								if (rand.nextBoolean() && world.getBlockState(p).getMaterial() == Material.WATER)
 								{
 									BlockHelper.setWithoutUpdate(world, p, ModBlocks.TUBE_WORM.getDefaultState().withProperty(UnderwaterWallPlantBlock.FACING, dir));
 								}
@@ -164,7 +164,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 						BlockHelper.setWithoutUpdate(world, mut, ModBlocks.HYDROTHERMAL_VENT);
 						mut.setY(mut.getY() + 1);
 						state = world.getBlockState(mut);
-						while (state.getBlock()==(Blocks.WATER))
+						while (state.getMaterial() == Material.WATER)
 						{
 							BlockHelper.setWithoutUpdate(world, mut, ModBlocks.VENT_BUBBLE_COLUMN.getDefaultState());
 							world.scheduleUpdate(mut, ModBlocks.VENT_BUBBLE_COLUMN, ModMathHelper.randRange(8, 32, rand));
@@ -207,7 +207,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 	{
 		for (EnumFacing dir: BlockHelper.DIRECTIONS)
 		{
-			if (world.getBlockState(pos.offset(dir)).getBlock()==(Blocks.WATER))
+			if (world.getBlockState(pos.offset(dir)).getMaterial() == Material.WATER)
 			{
 				return ModBlocks.BRIMSTONE.getDefaultState().withProperty(BrimstoneBlock.ACTIVATED, true);
 			}
@@ -220,7 +220,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 		for (EnumFacing dir: BlockHelper.DIRECTIONS)
 		{
 			BlockPos side;
-			if (random.nextInt(16) == 0 && world.getBlockState((side = pos.offset(dir))).getBlock()==(Blocks.WATER))
+			if (random.nextInt(16) == 0 && world.getBlockState((side = pos.offset(dir))).getMaterial() == Material.WATER)
 			{
 				IBlockState state = ModBlocks.SULPHUR_CRYSTAL.getDefaultState()
 						//.withProperty(SulphurCrystalBlock.WATERLOGGED, true)

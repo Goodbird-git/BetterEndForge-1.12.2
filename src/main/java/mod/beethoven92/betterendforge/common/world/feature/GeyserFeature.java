@@ -63,7 +63,7 @@ public class GeyserFeature extends WorldGenerator
 		};
 		
 		IGNORE = (state) -> {
-			return state.getBlock()==(Blocks.WATER) || state.getBlock()==(ModBlocks.SULPHURIC_ROCK.stone) || state.getBlock()==(ModBlocks.BRIMSTONE);
+			return state.getMaterial() == Material.WATER || state.getBlock()==(ModBlocks.SULPHURIC_ROCK.stone) || state.getBlock()==(ModBlocks.BRIMSTONE);
 		};
 	}
 
@@ -201,7 +201,7 @@ public class GeyserFeature extends WorldGenerator
 
 		for (int i = 0; i < 150; i++) 
 		{
-			mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5));
+			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5)));
 			float distRaw = ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ());
 			int dist = ModMathHelper.floor(6 - distRaw) + rand.nextInt(2);
 			if (dist >= 0) 
@@ -221,7 +221,7 @@ public class GeyserFeature extends WorldGenerator
 						for (EnumFacing dir : HORIZONTAL) 
 						{
 							BlockPos p = mut.offset(dir);
-							if (rand.nextBoolean() && world.getBlockState(p). getBlock()== (Blocks.WATER))
+							if (rand.nextBoolean() && world.getBlockState(p).getMaterial() == Material.WATER)
 							{
 								BlockHelper.setWithoutUpdate(world, p, ModBlocks.TUBE_WORM.getDefaultState().withProperty(WallPlantBlock.FACING, dir));
 							}
@@ -232,7 +232,7 @@ public class GeyserFeature extends WorldGenerator
 					BlockHelper.setWithoutUpdate(world, mut, state);
 					mut.setY(mut.getY() + 1);
 					state = world.getBlockState(mut);
-					while (state.getBlock()==(Blocks.WATER))
+					while (state.getMaterial() == Material.WATER)
 					{
 						BlockHelper.setWithoutUpdate(world, mut, ModBlocks.VENT_BUBBLE_COLUMN.getDefaultState());
 						mut.setY(mut.getY() + 1);
@@ -244,13 +244,13 @@ public class GeyserFeature extends WorldGenerator
 
 		for (int i = 0; i < 10; i++) 
 		{
-			mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5));
+			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5)));
 			float distRaw = ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ());
 			int dist = ModMathHelper.floor(6 - distRaw) + rand.nextInt(2);
 			if (dist >= 0) 
 			{
 				state = world.getBlockState(mut);
-				while (state.getBlock()==(Blocks.WATER))
+				while (state.getMaterial() == Material.WATER)
 				{
 					mut.setY(mut.getY() - 1);
 					state = world.getBlockState(mut);
@@ -266,7 +266,7 @@ public class GeyserFeature extends WorldGenerator
 					BlockHelper.setWithoutUpdate(world, mut, state);
 					mut.setY(mut.getY() + 1);
 					state = world.getBlockState(mut);
-					while (state.getBlock()==(Blocks.WATER))
+					while (state.getMaterial() == Material.WATER)
 					{
 						BlockHelper.setWithoutUpdate(world, mut, ModBlocks.VENT_BUBBLE_COLUMN.getDefaultState());
 						mut.setY(mut.getY() + 1);

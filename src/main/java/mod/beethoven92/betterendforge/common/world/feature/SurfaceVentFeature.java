@@ -32,7 +32,7 @@ public class SurfaceVentFeature extends WorldGenerator
 		IBlockState vent = ModBlocks.HYDROTHERMAL_VENT.getDefaultState().withProperty(HydrothermalVentBlock.WATERLOGGED, false);
 		for (int i = 0; i < count; i++) 
 		{
-			mut.setPos(pos).add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 5, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5));
+			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5), 5, ModMathHelper.floor(rand.nextGaussian() * 2 + 0.5)));
 			int dist = ModMathHelper.floor(2 - ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ())) + rand.nextInt(2);
 			if (dist > 0) 
 			{
@@ -42,7 +42,7 @@ public class SurfaceVentFeature extends WorldGenerator
 					mut.setY(mut.getY() - 1);
 					state = world.getBlockState(mut);
 				}
-				if (ModTags.GEN_TERRAIN.contains(state) && world.getBlockState(mut.up()).getBlock()!=(ModBlocks.HYDROTHERMAL_VENT))
+				if (ModTags.GEN_TERRAIN.contains(state.getBlock()) && world.getBlockState(mut.up()).getBlock()!=(ModBlocks.HYDROTHERMAL_VENT))
 				{
 					for (int j = 0; j <= dist; j++) 
 					{
