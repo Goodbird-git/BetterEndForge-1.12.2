@@ -64,6 +64,11 @@ public class HydrothermalVentBlock extends BlockBush {
 	}
 
 	@Override
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state) {
+		return this.canPlaceBlockAt(worldIn, pos);
+	}
+
+	@Override
 	public IBlockState getStateForPlacement(World worldIn, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer) {
 		return this.getDefaultState().withProperty(WATERLOGGED, worldIn.getBlockState(pos).getBlock() == Blocks.WATER);
 	}
