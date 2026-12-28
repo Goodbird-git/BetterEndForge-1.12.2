@@ -13,6 +13,7 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -58,6 +59,12 @@ public class WallPlantBlock extends PlantBlock
 	}
 
 	public boolean isValidPosition(IBlockState state, World worldIn, BlockPos pos)
+	{
+		return this.canBlockStay(worldIn, pos, state);
+	}
+
+	@Override
+	public boolean canBlockStay(World worldIn, BlockPos pos, IBlockState state)
 	{
 		EnumFacing direction = state.getValue(FACING);
 		BlockPos blockPos = pos.offset(direction.getOpposite());
@@ -144,7 +151,16 @@ public class WallPlantBlock extends PlantBlock
 	@Override
 	public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos)
 	{
-		if (!this.canPlaceBlockAt(worldIn, pos))
+		if (!this.canBlockStay(worldIn, pos, state))
+		{
+			worldIn.setBlockToAir(pos);
+		}
+	}
+
+	@Override
+	public void onBlockPlacedBy(World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack)
+	{
+		if (!this.canBlockStay(worldIn, pos, state))
 		{
 			worldIn.setBlockToAir(pos);
 		}
