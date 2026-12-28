@@ -24,11 +24,13 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraft.world.chunk.Chunk;
 
 import javax.annotation.Nullable;
 
 public class SilkMothEntity extends EntityAnimal implements EntityFlying {
+	private static final ResourceLocation LOOT_TABLE = LootTableList.register(new ResourceLocation(BetterEnd.MOD_ID, "entities/silk_moth"));
 	private BlockPos hivePos;
 	private BlockPos entrance;
 	private World hiveWorld;
@@ -54,6 +56,12 @@ public class SilkMothEntity extends EntityAnimal implements EntityFlying {
 	public void setHive(World world, BlockPos hive) {
 		this.hivePos = hive;
 		this.hiveWorld = world;
+	}
+
+	@Nullable
+	@Override
+	protected ResourceLocation getLootTable() {
+		return LOOT_TABLE;
 	}
 
 	@Override

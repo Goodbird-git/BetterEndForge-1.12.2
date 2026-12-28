@@ -3,6 +3,7 @@ package mod.beethoven92.betterendforge.common.entity;
 import java.util.List;
 import java.util.Random;
 
+import mod.beethoven92.betterendforge.BetterEnd;
 import mod.beethoven92.betterendforge.common.init.ModBiomes;
 import mod.beethoven92.betterendforge.common.init.ModItems;
 import mod.beethoven92.betterendforge.common.world.biome.BetterEndBiome;
@@ -22,17 +23,20 @@ import net.minecraft.network.play.server.SPacketChangeGameState;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraft.world.biome.Biome;
 
 import javax.annotation.Nullable;
 
 public class CubozoaEntity extends EntityWaterMob {
+	private static final ResourceLocation LOOT_TABLE = LootTableList.register(new ResourceLocation(BetterEnd.MOD_ID, "entities/cubozoa"));
 	public static final int VARIANTS = 2;
 	private static final DataParameter<Byte> VARIANT = EntityDataManager.createKey(CubozoaEntity.class, DataSerializers.BYTE);
 	private static final DataParameter<Byte> SCALE = EntityDataManager.createKey(CubozoaEntity.class, DataSerializers.BYTE);
@@ -58,6 +62,12 @@ public class CubozoaEntity extends EntityWaterMob {
 		super.entityInit();
 		this.dataManager.register(VARIANT, (byte) 0);
 		this.dataManager.register(SCALE, (byte) this.rand.nextInt(16));
+	}
+
+	@Nullable
+	@Override
+	protected ResourceLocation getLootTable() {
+		return LOOT_TABLE;
 	}
 
 	@Override
