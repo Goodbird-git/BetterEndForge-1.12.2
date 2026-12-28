@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import java.util.EnumMap;
 import java.util.Random;
 
@@ -11,6 +12,7 @@ import mod.beethoven92.betterendforge.common.init.ModItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
+import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,8 +26,10 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.fml.common.Optional;
 
-public class SulphurCrystalBlock extends AttachedBlock {
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class SulphurCrystalBlock extends AttachedBlock implements IFluidloggable {
 	private static final EnumMap<EnumFacing, AxisAlignedBB> BOUNDING_SHAPES = Maps.newEnumMap(EnumFacing.class);
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 2);
 
@@ -107,5 +111,10 @@ public class SulphurCrystalBlock extends AttachedBlock {
 	@Override
 	public boolean isFullCube(IBlockState state) {
 		return false;
+	}
+
+	@Override
+	public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
+		return BlockFaceShape.UNDEFINED;
 	}
 }

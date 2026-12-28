@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import java.util.Random;
 
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
@@ -24,8 +25,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.fml.common.Optional;
 
-public class HydrothermalVentBlock extends BlockBush {
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class HydrothermalVentBlock extends BlockBush implements IFluidloggable {
 	public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 	public static final PropertyBool ACTIVATED = PropertyBool.create("activated");
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(1 / 16.0, 1 / 16.0, 1 / 16.0, 15 / 16.0, 1, 15 / 16.0);

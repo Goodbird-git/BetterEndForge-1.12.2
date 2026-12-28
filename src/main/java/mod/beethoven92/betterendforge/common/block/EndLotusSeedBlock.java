@@ -1,5 +1,6 @@
 package mod.beethoven92.betterendforge.common.block;
 
+import git.jbredwards.fluidlogged_api.api.block.IFluidloggable;
 import mod.beethoven92.betterendforge.common.block.template.UnderwaterPlantMaterial;
 import java.util.Random;
 
@@ -33,8 +34,10 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.fluids.Fluid;
 
 import javax.annotation.Nullable;
+import net.minecraftforge.fml.common.Optional;
 
-public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable
+@Optional.Interface(iface = "git.jbredwards.fluidlogged_api.api.block.IFluidloggable", modid = "fluidlogged_api", striprefs = true)
+public class EndLotusSeedBlock extends BlockBush implements IGrowable, IPlantable, IShearable, IFluidloggable
 {
 	public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);
 	private static final AxisAlignedBB SHAPE = new AxisAlignedBB(0.25D, 0.0D, 0.25D, 0.75D, 0.875D, 0.75D);
