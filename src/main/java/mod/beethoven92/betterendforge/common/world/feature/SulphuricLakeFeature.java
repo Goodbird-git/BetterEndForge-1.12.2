@@ -213,7 +213,7 @@ public class SulphuricLakeFeature extends WorldGenerator
 	{
 		IBlockState state = getBrimstone(world, pos);
 		BlockHelper.setWithoutUpdate(world, pos, state);
-		if (state.getValue(BrimstoneBlock.ACTIVATED))
+		if (FeatureHelper.canGenerateInWater() && state.getValue(BrimstoneBlock.ACTIVATED))
 		{
 			makeShards(world, pos, random);
 		}

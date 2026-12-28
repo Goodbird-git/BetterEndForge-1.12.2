@@ -2,6 +2,7 @@ package mod.beethoven92.betterendforge.common.world.feature;
 
 import java.util.Random;
 
+import mod.beethoven92.betterendforge.common.util.FeatureHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -17,6 +18,17 @@ public abstract class UnderwaterPlantScatter extends ScatterFeature
 		super(radius);
 	}
 	
+	@Override
+	public boolean generate(World world, Random rand, BlockPos pos)
+	{
+		return canGenerateInWater() && super.generate(world, rand, pos);
+	}
+
+	protected boolean canGenerateInWater()
+	{
+		return FeatureHelper.canGenerateInWater();
+	}
+
 	@Override
 	protected BlockPos getCenterGround(World world, BlockPos pos) 
 	{

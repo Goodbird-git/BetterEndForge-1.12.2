@@ -6,6 +6,7 @@ import java.util.Random;
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.tileentity.HydrothermalVentTileEntity;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.FeatureHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.material.Material;
@@ -99,7 +100,7 @@ public class HydrothermalVentBlock extends BlockBush implements IFluidloggable {
 	@Override
 	public void randomTick(World worldIn, BlockPos pos, IBlockState state, Random random) {
 		BlockPos up = pos.up();
-		if (worldIn.getBlockState(up).getBlock() == Blocks.WATER) {
+		if (FeatureHelper.canGenerateInWater() && worldIn.getBlockState(up).getBlock() == Blocks.WATER) {
 			BlockHelper.setWithoutUpdate(worldIn, up, ModBlocks.VENT_BUBBLE_COLUMN);
 			worldIn.scheduleUpdate(up, ModBlocks.VENT_BUBBLE_COLUMN, 5);
 		}

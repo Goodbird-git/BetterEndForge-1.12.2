@@ -199,7 +199,8 @@ public class GeyserFeature extends WorldGenerator
 			mut.setY(mut.getY() + 1);
 		}
 
-		for (int i = 0; i < 150; i++) 
+		boolean vents = FeatureHelper.canGenerateInWater();
+		for (int i = 0; vents && i < 150; i++) 
 		{
 			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 4 + 0.5)));
 			float distRaw = ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ());
@@ -242,7 +243,7 @@ public class GeyserFeature extends WorldGenerator
 			}
 		}
 
-		for (int i = 0; i < 10; i++) 
+		for (int i = 0; vents && i < 10; i++) 
 		{
 			mut.setPos(pos.add(ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5), -halfHeight - 10, ModMathHelper.floor(rand.nextGaussian() * 0.7 + 0.5)));
 			float distRaw = ModMathHelper.length(mut.getX() - pos.getX(), mut.getZ() - pos.getZ());

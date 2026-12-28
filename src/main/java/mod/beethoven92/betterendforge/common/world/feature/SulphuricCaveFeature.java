@@ -11,6 +11,7 @@ import mod.beethoven92.betterendforge.common.block.template.UnderwaterWallPlantB
 import mod.beethoven92.betterendforge.common.init.ModBlocks;
 import mod.beethoven92.betterendforge.common.init.ModTags;
 import mod.beethoven92.betterendforge.common.util.BlockHelper;
+import mod.beethoven92.betterendforge.common.util.FeatureHelper;
 import mod.beethoven92.betterendforge.common.util.ModMathHelper;
 import mod.beethoven92.betterendforge.common.world.generator.OpenSimplexNoise;
 import net.minecraft.block.material.Material;
@@ -130,7 +131,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 			placeBrimstone(world, blockPos, rand);
 		});
 		
-		if (rand.nextInt(4) == 0) 
+		if (FeatureHelper.canGenerateInWater() && rand.nextInt(4) == 0) 
 		{
 			int count = ModMathHelper.randRange(5, 20, rand);
 			for (int i = 0; i < count; i++) 
@@ -197,7 +198,7 @@ public class SulphuricCaveFeature extends WorldGenerator
 	{
 		IBlockState state = getBrimstone(world, pos);
 		BlockHelper.setWithoutUpdate(world, pos, state);
-		if (state.getValue(BrimstoneBlock.ACTIVATED))
+		if (FeatureHelper.canGenerateInWater() && state.getValue(BrimstoneBlock.ACTIVATED))
 		{
 			makeShards(world, pos, random);
 		}
