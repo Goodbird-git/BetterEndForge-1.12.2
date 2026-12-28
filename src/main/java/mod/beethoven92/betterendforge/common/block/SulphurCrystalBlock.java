@@ -13,6 +13,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
@@ -73,12 +74,15 @@ public class SulphurCrystalBlock extends AttachedBlock {
 
 	public int quantityDropped(IBlockState state, int fortune, Random random)
 	{
-		if(state.getValue(SulphurCrystalBlock.AGE)==3) { //TODO CHECK
-			return 1 + random.nextInt(3);
-		}else {
-			return 0;
-		}
+		return state.getValue(AGE) == 2 ? 1 + random.nextInt(3) : 1;
 	}
+
+	@Override
+	public boolean canSilkHarvest(World world, BlockPos pos, IBlockState state, EntityPlayer player)
+	{
+		return true;
+	}
+
 	protected ItemStack getSilkTouchDrop(IBlockState state)
 	{
 		return new ItemStack(this, 1, 0);
@@ -86,7 +90,7 @@ public class SulphurCrystalBlock extends AttachedBlock {
 
 	public Item getItemDropped(IBlockState state, Random rand, int fortune)
 	{
-		return ModItems.CRYSTALLINE_SULPHUR;
+		return state.getValue(AGE) == 2 ? ModItems.CRYSTALLINE_SULPHUR : Item.getItemFromBlock(this);
 	}
 
 	@SideOnly(Side.CLIENT)
